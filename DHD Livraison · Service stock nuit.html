@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DHD Livraison · Service stock nuit</title>
+<style>
+:root{--bg:#fff7f0;--card:#fff;--text:#2b1d12;--muted:#7a6656;--accent:#f26a00;--accent-dark:#c85500;--accent-text:#fff;--line:#f0dccb;--danger:#c62828;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b130d;--card:#2a1d14;--text:#f6e9dd;--muted:#b9a190;--line:#4a3525;--danger:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b130d;--card:#2a1d14;--text:#f6e9dd;--muted:#b9a190;--line:#4a3525;--danger:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.banner{background:linear-gradient(135deg,#c85500,#f26a00 55%,#ff9a3c);color:#fff;padding:22px 16px 20px;border-radius:0 0 26px 26px;box-shadow:0 6px 18px rgba(242,106,0,.28);position:relative;overflow:hidden}.banner:after{content:"🌙";position:absolute;right:14px;top:8px;font-size:44px;opacity:.28}.chip{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.22);font-size:12px;font-weight:600;letter-spacing:.3px}
+.banner .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.mark{width:60px;height:60px;border-radius:16px;background:#fff;color:#f26a00;font-weight:900;font-size:21px;box-shadow:0 3px 10px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;letter-spacing:-1px;flex:none}
+.banner h1{font-size:22px;margin:0;line-height:1.15;font-weight:800}
+.banner p{margin:2px 0 0;font-size:14px;opacity:.95}
+.wrap{max-width:640px;margin:0 auto;padding:14px 16px 24px}
+.title{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px;gap:8px}
+.title h2{font-size:18px;margin:0}
+.badge{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.badge.adm{background:var(--accent);color:#fff;border-color:var(--accent)}
+input[type=text],input[type=search]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit}
+.row{display:flex;gap:8px;margin-bottom:10px;align-items:center}
+button,.btn{font:inherit;border:0;border-radius:10px;padding:12px 14px;background:var(--accent);color:var(--accent-text);font-weight:600;cursor:pointer;display:inline-block;text-align:center}
+.ghost{background:transparent;color:var(--accent);border:1px solid var(--line);padding:8px 10px;font-weight:500;white-space:nowrap;border-radius:10px;cursor:pointer}
+button.del{background:transparent;color:var(--danger);padding:6px 8px;font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+.head{display:flex;align-items:center;justify-content:space-between;padding:14px;cursor:pointer;gap:8px}
+.name{font-weight:700;font-size:18px;word-break:break-word}
+.count{color:var(--muted);font-size:13px}
+.body{padding:0 14px 14px;border-top:1px solid var(--line)}
+.prod{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.prod .pn{flex:1;min-width:0;word-break:break-word}
+.thumb{width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid var(--line);flex:none;cursor:pointer;background:var(--bg)}
+.ph{width:56px;height:56px;border-radius:10px;border:1px dashed var(--line);flex:none;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;text-align:center;cursor:pointer}
+.ph.ro{cursor:default}
+.empty{color:var(--muted);padding:10px 0;font-size:14px}
+.note{color:var(--muted);font-size:12px;margin-top:18px;text-align:center}
+#msg{color:var(--danger);font-size:14px;margin:6px 0}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#lb img{max-width:100%;max-height:100%;border-radius:12px}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+<div class="banner"><div class="in">
+  <div class="mark">DHD</div>
+  <div><h1>DHD Livraison</h1><p>Service stock nuit</p><span class="chip">Partenaires & produits</span></div>
+</div></div>
+<div class="wrap">
+  <div class="title"><h2>Partenaires et produits</h2><span id="badge" class="badge">Chargement…</span></div>
+  <input id="search" type="search" placeholder="Rechercher un partenaire ou un produit…" autocomplete="off">
+  <div id="addbox" class="row" style="margin-top:10px;display:none">
+    <input id="newPartner" type="text" placeholder="Nouveau partenaire (expéditeur)" autocomplete="off">
+    <button id="addPartner">Ajouter</button>
+  </div>
+  <div id="msg"></div>
+  <div id="list"></div>
+  <p class="note">SARL DHD Livraison · Service stock nuit 🌙</p>
+</div>
+<div id="lb"><img alt=""></div>
+<script>
+var db=null,admin=false,partners=[],products=[],open={},pending="",pName={},pPhoto={},loaded=0,timer=null;
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function msg(t){$("msg").textContent=t||""}
+function okImg(u){return typeof u==="string"&&u.indexOf("data:image/")===0}
+function resize(file,cb){
+  var r=new FileReader();
+  r.onload=function(){var im=new Image();im.onload=function(){
+    var m=400,sc=Math.min(1,m/Math.max(im.width,im.height));
+    var c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+    c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",0.65))};im.src=r.result};
+  r.readAsDataURL(file);
+}
+function prodsOf(pid){return products.filter(function(x){return x.pid===pid}).sort(function(a,b){return a.t-b.t})}
+function render(){
+  var a=document.activeElement,fid=a&&a.id&&$("list").contains(a)?a.id:null,pos=fid&&a.selectionStart;
+  var q=$("search").value.trim().toLowerCase(),out="";
+  partners.slice().sort(function(a,b){return a.name.localeCompare(b.name)}).forEach(function(pt){
+    var pr=prodsOf(pt.id);
+    var match=!q||pt.name.toLowerCase().indexOf(q)>-1||pr.some(function(x){return x.n.toLowerCase().indexOf(q)>-1});
+    if(!match)return;
+    var isOpen=open[pt.id]||q;
+    out+='<div class="card"><div class="head" data-t="'+esc(pt.id)+'"><div><div class="name">'+esc(pt.name)+'</div><div class="count">'+pr.length+' produit'+(pr.length>1?'s':'')+'</div></div><div>'+(isOpen?'▲':'▼')+'</div></div>';
+    if(isOpen){
+      out+='<div class="body">';
+      if(!pr.length)out+='<div class="empty">Aucun produit pour le moment.</div>';
+      pr.forEach(function(p){
+        out+='<div class="prod">';
+        if(okImg(p.img))out+='<img class="thumb" src="'+esc(p.img)+'" alt="" data-zoom="'+esc(p.id)+'">';
+        else if(admin)out+='<label class="ph">📷<br>Photo<input type="file" accept="image/*" data-fx="'+esc(p.id)+'"></label>';
+        else out+='<div class="ph ro">—</div>';
+        out+='<span class="pn">'+esc(p.n)+'</span>';
+        if(admin){
+          if(okImg(p.img))out+='<label class="ghost">Changer<input type="file" accept="image/*" data-fx="'+esc(p.id)+'"></label>';
+          out+='<button class="del" data-dp="'+esc(p.id)+'">Retirer</button>';
+        }
+        out+='</div>';
+      });
+      if(admin){
+        out+='<div class="row" style="margin-top:12px">';
+        if(pPhoto[pt.id])out+='<img class="thumb" src="'+esc(pPhoto[pt.id])+'" alt="">';
+        out+='<label class="ghost">📷 '+(pPhoto[pt.id]?'Changer':'Photo')+'<input type="file" accept="image/*" data-fp="'+esc(pt.id)+'"></label>';
+        out+='<input id="np_'+esc(pt.id)+'" type="text" placeholder="Nom du produit" autocomplete="off" value="'+esc(pName[pt.id]||"")+'"><button data-ap="'+esc(pt.id)+'">+</button></div>';
+        out+='<button class="ghost" style="color:var(--danger)" data-dpt="'+esc(pt.id)+'">'+(pending===pt.id?'Confirmer la suppression ?':'Supprimer ce partenaire')+'</button>';
+      }
+      out+='</div>';
+    }
+    out+='</div>';
+  });
+  $("list").innerHTML=out||'<p class="empty">'+(loaded<2?'Chargement…':'Aucun résultat.')+'</p>';
+  if(fid){var n=$(fid);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
+}
+function fail(e){var c=e&&e.code?e.code:"inconnue";var why=c==="quota_exceeded"?"mémoire pleine.":c==="resource_exhausted"?"trop d'actions d'un coup, réessaie dans quelques secondes.":c==="invalid_argument"||c==="not_granted"||c==="revoked"?"tu n'as pas le droit de supprimer (il faut être administrateur).":"connexion perdue, réessaie.";msg("Action impossible : "+why+" (erreur : "+c+")");pending="";render();window.scrollTo(0,0)}
+function addProduct(pid){
+  var el=$("np_"+pid);var v=el.value.trim();if(!v||!admin)return;
+  var img=pPhoto[pid]||"";pName[pid]="";pPhoto[pid]="";
+  db.collection("products").add({pid:pid,n:v,img:img,t:Date.now()}).then(function(){msg("")},fail);
+  render();
+}
+async function delPartner(id){
+  msg("Suppression en cours…");window.scrollTo(0,0);
+  try{var pr=prodsOf(id);for(var i=0;i<pr.length;i++)await db.doc("products/"+pr[i].id).delete();await db.doc("partners/"+id).delete();partners=partners.filter(function(x){return x.id!==id});products=products.filter(function(x){return x.pid!==id});pending="";msg("✅ Partenaire supprimé.");render()}catch(e){fail(e)}
+}
+$("search").addEventListener("input",render);
+$("addPartner").addEventListener("click",function(){
+  var el=$("newPartner");var v=el.value.trim();if(!v||!admin||!db)return;el.value="";
+  db.collection("partners").add({name:v}).then(function(r){open[r.id]=true;msg("");render()},fail);
+});
+$("newPartner").addEventListener("keydown",function(e){if(e.key==="Enter")$("addPartner").click()});
+var L=$("list");
+L.addEventListener("click",function(e){
+  var t=e.target.closest("[data-t],[data-ap],[data-dp],[data-dpt],[data-zoom]");if(!t)return;
+  var d=t.dataset;
+  if(d.t){open[d.t]=!open[d.t];pending="";render()}
+  else if(d.zoom){var p=products.filter(function(x){return x.id===d.zoom})[0];if(p&&okImg(p.img)){$("lb").querySelector("img").src=p.img;$("lb").style.display="flex"}}
+  else if(!admin||!db){return}
+  else if(d.ap){addProduct(d.ap)}
+  else if(d.dp){db.doc("products/"+d.dp).delete().then(function(){msg("")},fail)}
+  else if(d.dpt){if(pending===d.dpt){pending="";delPartner(d.dpt)}else{pending=d.dpt;render()}}
+});
+L.addEventListener("input",function(e){if(e.target.id&&e.target.id.indexOf("np_")===0)pName[e.target.id.slice(3)]=e.target.value});
+L.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.id&&e.target.id.indexOf("np_")===0)addProduct(e.target.id.slice(3))});
+L.addEventListener("change",function(e){
+  var f=e.target.files&&e.target.files[0];if(!f||!admin||!db)return;
+  if(e.target.dataset.fp){var id=e.target.dataset.fp;resize(f,function(u){pPhoto[id]=u;render()})}
+  else if(e.target.dataset.fx){var pid=e.target.dataset.fx;resize(f,function(u){db.doc("products/"+pid).update({img:u}).then(function(){msg("")},fail)})}
+});
+$("lb").addEventListener("click",function(){this.style.display="none"});
+function setBadge(){var b=$("badge");b.textContent=admin?"Administrateur":"Consultation";b.className="badge"+(admin?" adm":"");$("addbox").style.display=admin?"flex":"none"}
+function snapErr(){msg("Les données ne sont pas accessibles pour le moment.")}
+function onSnap(kind){return function(s){
+  var rows=s.docs.map(function(d){var x=Object.assign({},d.data()||{});x.id=d.id;return x});
+  if(kind==="p")partners=rows.map(function(x){return{id:x.id,name:String(x.name||"")}});
+  else products=rows.map(function(x){return{id:x.id,pid:String(x.pid||""),n:String(x.n||""),img:x.img||"",t:+x.t||0}});
+  if(!s.metadata.fromCache){loaded=Math.max(loaded,1)+ (kind==="p"?0:0);}
+  if(kind==="p")window._lp=1;else window._lq=1;loaded=(window._lp||0)+(window._lq||0);
+  if(loaded>=2&&!s.metadata.fromCache){clearTimeout(timer);msg("")}
+  render();
+}}
+(async function(){
+  render();
+  var user=null;
+  try{if(window.claude&&claude.use){user=await claude.use("user");db=await claude.use("db")}}catch(e){}
+  if(!db){$("badge").textContent="Hors ligne";msg("Connecte-toi à Claude pour voir la liste des partenaires.");return}
+  try{if(user){admin=!!(await user.isOwner())||!!(await user.canEdit())}}catch(e){}
+  setBadge();
+  timer=setTimeout(function(){msg("Les données ne sont pas accessibles pour le moment.")},10000);
+  db.collection("partners").onSnapshot(onSnap("p"),snapErr);
+  db.collection("products").onSnapshot(onSnap("q"),snapErr);
+})();
+</script>
+</body>
+</html>
